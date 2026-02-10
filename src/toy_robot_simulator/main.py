@@ -1,6 +1,8 @@
 import argparse
 from pathlib import Path
 
+from toy_robot_simulator.simulator import Simulator
+
 
 def existing_file(path_str: str) -> Path:
     path = Path(path_str)
@@ -36,13 +38,26 @@ def main():
     args: argparse.Namespace = parser.parse_args()
 
     commands_filepath = getattr(args, "commands_file", None)
-
+    commands: list[str] = []
     if commands_filepath is not None:
         print(f"Commands filepath: {commands_filepath}")
         commands = read_commands_from_filepath(commands_filepath)
         print(f"Commands read: {commands}")
     else:
         print("No commands filepath provided.")
+        return 0
+
+    if len(commands) == 0:
+        print("No commands found in the provided file.")
+        return 0
+
+    simulator = Simulator()
+    for command in commands:
+        try:
+            simulator.execute_command(command)
+        except ValueError as e:
+            print(f"Error executing command '{command}': {e}")
+            continue
 
 
 if __name__ == "__main__":
