@@ -17,7 +17,7 @@ class NavigationModule:
     def set_pose_on_map(self, pose: Pose) -> bool:
         """Place robot at specific coordinates and direction. Returns True if the placement was successful, False if it would be out of bounds."""
 
-        if self.map.is_valid_position(pose.position.x, pose.position.y):
+        if self.map.is_valid_position(pose.position):
             self.current_pose = pose
             return True
         return False
@@ -37,7 +37,7 @@ class NavigationModule:
         )
 
         # Check if the new position is valid on the map before moving
-        if self.map.is_valid_position(new_position.x, new_position.y):
+        if self.map.is_valid_position(new_position):
             self.current_pose = Pose(new_position, self.current_pose.direction)
             return True
         return False
