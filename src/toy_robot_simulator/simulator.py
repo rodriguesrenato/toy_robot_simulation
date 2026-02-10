@@ -20,7 +20,7 @@ class SimulatorCommands(Enum):
 class Simulator:
     """A generic robot capable of moving in 2D space."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize a robot simulator."""
         # Create a default tabletop map and robot module
         self.tabletop_map = TabletopMap()
@@ -74,7 +74,8 @@ class Simulator:
                 success = self.execute_turn_right_command()
 
             case SimulatorCommands.REPORT.value:
-                success = self.execute_report_command()
+                self.execute_report_command()
+                success = True
 
             case _:
                 raise ValueError(f"Unknown command: {command}")
