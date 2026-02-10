@@ -68,8 +68,10 @@ The filepath of the .txt commands file can be passed after the argument `-f`. It
 Example for a .txt located at `tests/dataset/input_dataset_8.txt`. Run the on the respository `toy-robot-simulation` folder:
 
 ```bash
-toy-robot-simulator --commands-file ./tests/dataset/input_dataset_8.txt
+toy-robot-simulator --commands-file ./tests/dataset/input_dataset_6.txt
 ```
+
+When writing your .txt command file, the X and Y positions goes between 0 and 4, as the map is 5 x 5 units
 
 ## Output examples
 
