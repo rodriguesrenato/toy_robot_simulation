@@ -5,6 +5,7 @@ from toy_robot_simulator.simulator import Simulator
 
 
 def existing_file(path_str: str) -> Path:
+    """Argparse type function to check if a given path is valid to a existing file."""
     path = Path(path_str)
     if not path.exists():
         raise argparse.ArgumentTypeError(f"{path} does not exist")
@@ -27,6 +28,7 @@ def read_commands_from_filepath(filepath: Path) -> list[str]:
 def main():
     parser = argparse.ArgumentParser(description="Toy robot simulator")
 
+    # Added the filepath argument to the command line interface
     parser.add_argument(
         "-f",
         "--commands-file",
@@ -37,8 +39,12 @@ def main():
 
     args: argparse.Namespace = parser.parse_args()
 
+    # Read commands from the provided file path, if not provided, filepath will be None and we can handle that case
     commands_filepath = getattr(args, "commands_file", None)
+
+    # initialise an empty list of simulator commands, to be populated if a valid filepath is provided, otherwise we can handle the case of no commands to execute
     commands: list[str] = []
+
     if commands_filepath is not None:
         print(f"Commands filepath: {commands_filepath}")
         commands = read_commands_from_filepath(commands_filepath)
@@ -51,6 +57,7 @@ def main():
         print("No commands found in the provided file.")
         return 0
 
+    # Initialize the simulator and execute the commands, handling any errors that may occur during command execution
     simulator = Simulator()
     for command in commands:
         try:

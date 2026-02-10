@@ -47,7 +47,8 @@ class NavigationModule:
         if self.current_pose is None:
             return False
 
-        # Check for clockwise or counter-clockwise rotation and compute new direction accordingly
+        # Check for clockwise or counter-clockwise rotation and compute new direction accordinglythrough a simple mapping
+        # of current direction to new direction based on the rotation direction
         if clockwise:
             turn_cw_mapping = {
                 Direction.NORTH: Direction.EAST,
