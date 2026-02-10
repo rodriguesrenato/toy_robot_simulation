@@ -7,11 +7,11 @@ from toy_robot_simulator.position import Position
 class NavigationModule:
     """A navigation module responsible for handling robot movement and direction changes on the tabletop map."""
 
-    def __init__(self, map: TabletopMap):
+    def __init__(self, tabletop_map: TabletopMap):
         """
-        Initialize a robot.
+        Initialize a navigation module.
         """
-        self.map: TabletopMap = map
+        self.map: TabletopMap = tabletop_map
         self.current_pose: Pose | None = None
 
     def set_pose_on_map(self, pose: Pose) -> bool:

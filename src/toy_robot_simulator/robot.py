@@ -10,7 +10,6 @@ class Robot:
         """
         Initialize a robot.
         """
-        self.tabletop_map: TabletopMap = map
         self.current_pose: Pose | None = None
         self.nav = NavigationModule(tabletop_map)
 
