@@ -7,3 +7,7 @@ class Position:
 
     x: float
     y: float
+
+    def __add__(self, other: "Position") -> "Position":
+        """Add two positions together."""
+        return Position(self.x + other.x, self.y + other.y)
