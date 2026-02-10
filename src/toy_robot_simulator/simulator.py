@@ -83,31 +83,26 @@ class Simulator:
 
     def execute_move_command(self) -> bool:
         """Execute the MOVE command. Returns True if the move was successful, False if it would go out of bounds or not placed yet."""
-        print("Executing MOVE command")
 
         return self.robot.move_forward()
 
     def execute_turn_right_command(self) -> bool:
         """Execute the RIGHT command. Rotate robot 90 degrees clockwise."""
-        print("Executing RIGHT command")
 
         return self.robot.turn_right()
 
     def execute_turn_left_command(self) -> bool:
         """Execute the LEFT command. Rotate robot 90 degrees counter-clockwise."""
-        print("Executing LEFT command")
 
         return self.robot.turn_left()
 
     def execute_place_command(self, pose: Pose) -> bool:
         """Execute the PLACE command. Place robot at specific coordinates and direction. Returns True if the placement was successful, False if it would be out of bounds."""
-        print(f"Executing PLACE command with pose: {pose}")
 
         return self.robot.place_on_map(pose)
 
     def execute_report_command(self) -> None:
         """Execute the REPORT command. Get current robot pose. Returns None if the robot is not placed on the map."""
-        print("Executing REPORT command")
 
         robot_pose = self.robot.get_pose()
         if robot_pose is not None:
