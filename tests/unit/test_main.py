@@ -36,7 +36,7 @@ def test_existing_file_is_directory(tmp_path):
 def test_main_no_commands_file(monkeypatch):
     monkeypatch.setattr("sys.argv", ["prog"])
     result = main()
-    assert result == 0
+    assert result is None
 
 
 def test_main_with_empty_file(tmp_path, monkeypatch):
@@ -44,7 +44,7 @@ def test_main_with_empty_file(tmp_path, monkeypatch):
     p.write_text("")
     monkeypatch.setattr("sys.argv", ["prog", "-f", str(p)])
     result = main()
-    assert result == 0
+    assert result is None
 
 
 def test_main_with_commands(tmp_path, monkeypatch):

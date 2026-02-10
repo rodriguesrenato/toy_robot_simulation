@@ -25,7 +25,7 @@ def read_commands_from_filepath(filepath: Path) -> list[str]:
     return commands
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="Toy robot simulator")
 
     # Added the filepath argument to the command line interface
@@ -50,12 +50,14 @@ def main():
         commands = read_commands_from_filepath(commands_filepath)
         print(f"Commands read: {commands}")
     else:
-        print("No commands filepath provided.")
-        return 0
+        print("No commands filepath provided, so there is no commands to execute.")
+        return
 
     if len(commands) == 0:
-        print("No commands found in the provided file.")
-        return 0
+        print(
+            "No commands found in the provided file, so there is no commands to execute."
+        )
+        return
 
     # Initialize the simulator and execute the commands, handling any errors that may occur during command execution
     simulator = Simulator()
